@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aufgaben-Board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div>
+          <h1>Aufgaben-Board</h1>
+          <p>Priorisierte Aufgaben mit Benachrichtigung.</p>
+        </div>
+        <button id="logoutBtn" class="ghost" hidden>Abmelden</button>
+      </header>
+
+      <section id="loginPanel" class="panel">
+        <h2>Login</h2>
+        <form id="loginForm" class="stack">
+          <label>
+            Benutzername
+            <input type="text" id="username" required />
+          </label>
+          <label>
+            Passwort
+            <input type="password" id="password" required />
+          </label>
+          <button type="submit">Einloggen</button>
+        </form>
+        <p class="hint">
+          Demo-Zugang: <strong>freundin</strong> / <strong>1234</strong> oder
+          <strong>ich</strong> / <strong>1234</strong>.
+        </p>
+      </section>
+
+      <section id="board" class="panel" hidden>
+        <div class="board__header">
+          <div>
+            <h2>Hallo, <span id="currentUser"></span>!</h2>
+            <p id="roleHint" class="hint"></p>
+          </div>
+          <button id="notificationBtn" class="ghost">
+            Benachrichtigungen erlauben
+          </button>
+        </div>
+
+        <div id="taskComposer" class="composer" hidden>
+          <h3>Neue Aufgabe</h3>
+          <form id="taskForm" class="stack">
+            <label>
+              Titel
+              <input type="text" id="taskTitle" required />
+            </label>
+            <label>
+              Beschreibung
+              <textarea id="taskDescription" rows="3"></textarea>
+            </label>
+            <label>
+              Priorität
+              <select id="taskPriority">
+                <option value="high">Hoch</option>
+                <option value="medium">Mittel</option>
+                <option value="low">Niedrig</option>
+              </select>
+            </label>
+            <button type="submit">Aufgabe speichern</button>
+          </form>
+        </div>
+
+        <div class="tasks">
+          <h3>Aufgaben</h3>
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
